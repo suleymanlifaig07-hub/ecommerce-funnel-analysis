@@ -1,0 +1,75 @@
+Layihənin metodologiyası:
+
+1. Layihə üçün yanvar (4 264 752 sətir) və fevral (4 156 682 sətir) aylarına aid, hər ikisi 9 sütundan ibarət olan iki datasetdən istifadə etdim.
+ `concat` funksiyası vasitəsilə birləşdirdiyim bu DataFrame-də ümumilikdə 8 421 434 sətir və 9 sütun mövcud idi.
+2. DataFrame-də 3 sütunda NULL dəyər aşkarladım. Saylarına baxdıqda:
+- category_code — 8 269 530
+- brand — 3 601 538
+- user_session — 2 369
+Aydın olur ki, 'category_code' sütunundakı dəyərlərin 98,2 faizi NULL olduğundan kateqoriyalar üzrə etibarlı və ümumiləşdirilə bilən nəticələr əldə etmək çətindir.
+NULL dəyərləri bərpa etmək məqsədilə 'category_id' və 'category_code' sütunları arasındakı əlaqəni araşdırdım.
+Ümumilikdə 496 unikal 'category_id' dəyərinin mövcud olduğunu müəyyən etdim. 
+Bunlardan 478-nə heç bir 'category_code' dəyəri uyğun gəlmirdi, yalnız 18-nin qarşılığında kateqoriya adı mövcud idi.
+Bu səbəbdən NULL dəyərlərin böyük əksəriyyətini bərpa etmək mümkün olmadı. 
+Həmin dəyərləri həqiqəti əks etdirməyən məlumatlarla əvəz etməmək və mövcud sətirləri itirməmək üçün heç bir dəyişiklik aparmadım. 
+Kateqoriyalar üzrə analizi yalnız 'category_code' dəyəri mövcud olan məlumatlar əsasında həyata keçirdim və nəticələri şərh edərkən bu məhdudiyyəti nəzərə aldım. 
+DataFrame-də ümumilikdə 465 390 dublikat dəyər var.
+3. Sütunların tiplərinə gəldikdə isə problemli sütun kimi 'event_time' sütununun string tipini 'datetime' vasitəsilə tarix formatına çevirdim.
+4. Vizuallaşdırma:
+Layihə ərzində Matplotlib vasitəsilə 4 əsas vizual hazırladım:
+-Bar Chart — View, Cart və Purchase mərhələləri üzrə unikal istifadəçi saylarının müqayisəsi.
+-Horizontal Bar Chart — Kateqoriyalar üzrə conversion rate göstəricilərinin müqayisəsi.
+-Grouped Bar Chart — Yanvar və fevral ayları üzrə conversion rate göstəricilərinin müqayisəsi.
+-Horizontal Bar Chart — Ən çox satınalma əməliyyatı qeydə alınmış 10 brendin müqayisəsi.
+
+Layihə ərzində əldə etdiyim nəticələr:
+1.Unikal dəyərlərin sayına əsasən, şirkətdə 737 093 unikal istifadəçi, 50 924 unikal məhsul və 1 891 452 unikal sessiya mövcuddur.
+
+2.'event_type' sütunu üzrə ən yüksək say 3 991 194 ilə 'view' mərhələsinə məxsusdur. Bu da ümumi prosesin 47 faizini təşkil edir.
+Ən aşağı göstərici isə `purchase` mərhələsinə aiddir. Ümumilikdə 505 790 dəyər var və bu, 6 faiz təşkil edir.
+
+3.Həmin eventlər üzrə unikal müştərilərə baxdıqda isə gözlənildiyi kimi, `view` prosesi 716 987 unikal müştəriyə malikdir.
+Bu yüksək göstəriciyə baxmayaraq, cəmi 49 473 unikal müştəri alış prosesini reallaşdırıb. Yəni baxış prosesini reallaşdıran insanların cəmi 7 faizi alış edib,
+22 faizi isə 'cart' mərhələsini reallaşdırıb. Bu faiz göstəricilərinə rəqəmlərlə baxdıqda görünür ki,
+'view' prosesində mövcud olan 716 987 müştəridən 667 514-ü alış mərhələsinə, 554 952-si isə `cart` mərhələsinə keçə bilməyib və ya keçməkdən imtina edib.
+
+4.Kateqoriyalar üzrə reytinqə gəldikdə, 'apparel.glove' kateqoriyası 39 faizlə birinci, 'stationery.cartridge' isə 23 faizlə ona ən yaxın olan ikinci sıradadır.
+Bu kateqoriyaları nisbətən uğurlu hesab etmək olar. 'accessories.bag' isə 1,4 faizlik reytinq göstəricisinə malikdir.
+Bu da deməkdir ki, məhsula baxan müştərilərin 98,6 faizi alış etmir.
+
+5.Unikal müştəri sayının bu üç proses arasında necə dəyişdiyinə aylar üzrə də baxmaq olar. Bu zaman görünür ki, aylar arasında əhəmiyyətli fərq yoxdur.
+Fevralda yanvara nisbətən −0,302 faizlik dəyişiklik yaşanıb. Bu da yanvar ayının 4,3 faizini təşkil edir.
+Yanvar ayı üçün 7,1, fevral ayı üçün isə 6,8 faizlik reytinq müşahidə olunur.
+
+6.Brendlər üzrə də reytinq göstəricilərinə baxmaq olar. Buradan alınan nəticə odur ki, 'bpw.style', 'ingarden', 'irisk' və 'uno' brendlərini nisbətən uğurlu hesab etmək olar.
+`bpw.style` brendi 20 faiz, digər üç brend isə təxminən 19 faizlik reytinqə malikdir. Ümumi yanaşdıqda isə bu reytinq olduqca aşağıdır.
+
+7.Alış qiymətlərinin yerləşdiyi sütunun normallığına və paylanmasına baxdıqda 34 947 outlier aşkarladım. Bu da ümumi sütunun 6,91 faizini təşkil edir.
+Minimum qiymət −79, maksimum qiymət isə 327,78-dir. Burada minimum qiymətin mənfi olması da normal deyil və araşdırılmalıdır.
+
+8.İstifadəçilərin baxdıqları məhsulları almağa qərar verdikləri müddətlərə baxdıqda isə bunun bəzən dəqiqələr, bəzən də 991 saat kimi uzun müddət çəkdiyi görünür.
+Alış vaxtının medianı isə 1,12-dir.
+
+Business Insights:
+
+1.Baxış prosesi ilə digər proseslər arasında ciddi rəqəm fərqi var. Bu da ilk baxışdan ümumi alış prosesi zamanı hər hansı problemin ola biləcəyi ehtimalını yaradır.
+Buna görə də saytda və yaxud mağazalarda alış mərhələləri yoxlanılmalıdır. İnsanlar hansı ödəniş üsullarına üstünlük verirlər? Ödəniş zamanı sayt düzgün işləyirmi? 
+Saytda hər hansı gecikmə mövcuddurmu? Xüsusilə baxışdan sonrakı mərhələlər araşdırılmalıdır. Əldə etdiyim nəticə odur ki, marketinqdə ciddi problem yoxdur, 
+əsas problem texniki hissəyə aiddir.
+
+2.Ən ciddi problem müşahidə olunan kateqoriyalardan biri accessories.bag kateqoriyasıdır. 
+Bu kateqoriyada 3147 baxışdan cəmi 45 alış reallaşıb. Eyni problem burada da mövcud ola bilər.
+Əsas diqqət çəkən kateqoriyalardan biri də appliances.environment.vacuum kateqoriyasıdır. Çünki 8%-lik reytinqə malik olmasına baxmayaraq, 
+15 000 baxış göstəricisinə malikdir. Bu da onu göstərir ki, digər kateqoriyalara nisbətən bu kateqoriyanın daha güclü marketinqi var. 
+Yəni bu kateqoriyanın problemlərinin həll edilməsi əldə ediləcək gəlir baxımından daha prioritet məsələ olmalıdır. 
+Kateqoriya analizimiz ümumi məlumatların yalnız 1,8%-ni əhatə edir və bu da nəzərə alınmalıdır.
+
+3.Əslində, brendlərin hər birində yeniliklərin edilməsi və yoxlamaların aparılması lazımdır. 
+Çünki hər birinin reytinqi olduqca aşağıdır. Lakin bpw.style brendinin alış strategiyası nisbətən uğurlu olduğu üçün brendlər arasında onun araşdırılmasını da prioritet məsələ kimi qeyd etmək olar.
+
+4.Outlierlərin aşkarlanması zamanı maraqlı bir hal müşahidə olunur. Minimum qiymətin −79 olması araşdırılmalıdır. 
+Çünki mənfi qiymətin mövcudluğu üçün əsaslı bir səbəb yoxdursa, bu, problem yarada bilər. 
+Belə olan halda datadakı mənfi qiymətləri yoxlamaq və aradan qaldırmaq lazımdır.
+
+5.Baxış mərhələsi ilə alış mərhələsi arasındakı müddətə gəldikdə isə medianın təxminən 1 saat olması onu göstərir ki, 
+istifadəçinin diqqətini cəlb edə biləcəyimiz ən doğru zaman həmin 1 saatdır.
