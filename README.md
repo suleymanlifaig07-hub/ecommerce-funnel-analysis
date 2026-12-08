@@ -54,19 +54,19 @@ and potential business improvement opportunities.
 
 ### E-Commerce User Funnel
 
-![E-Commerce User Funnel](images/user_funnel.png)
+![E-Commerce User Funnel](images/user_funnel.png.png)
 
 ### View-to-Purchase Rate by Category
 
-![Category Conversion](images/category_conversion.png)
+![Category Conversion](images/category_conversion.png.png)
 
 ### Monthly Funnel Conversion Comparison
 
-![Monthly Conversion Comparison](images/monthly_conversion.png)
+![Monthly Conversion Comparison](images/monthly_conversion.png.png)
 
 ### Top 10 Brands by Purchase Count
 
-![Top 10 Brands](images/top10_brands.png)
+![Top 10 Brands](images/top10_brands.png.png)
 
 ## Business Recommendations
 
